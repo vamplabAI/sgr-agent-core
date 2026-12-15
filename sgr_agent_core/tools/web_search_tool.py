@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+from urllib.parse import urlparse
 from datetime import datetime
 from typing import TYPE_CHECKING, Any, Awaitable, Callable, Literal
 
@@ -200,6 +201,8 @@ async def _search_perplexity(
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
+    if (urlparse(api_base_url).hostname or "").lower() == "api.perplexity.ai":
+        headers["X-Pplx-Integration"] = "sgr-agent-core"
     payload: dict[str, Any] = {"query": query, "max_results": fetch_count}
 
     try:
