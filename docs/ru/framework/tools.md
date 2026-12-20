@@ -554,11 +554,17 @@ mcp:
   mcpServers:
     deepwiki:
       url: "https://mcp.deepwiki.com/mcp"
+    health_vietnam:
+      url: "https://healthvietnam.com/mcp"
+      headers:
+        User-Agent: "sgr-agent-core/1.0"
     your_server:
       url: "https://your-mcp-server.com/mcp"
       headers:
         Authorization: "Bearer your-token"
 ```
+
+Примечание: публичные серверы без аутентификации за CDN/WAF, такие как [Health Vietnam MCP](https://github.com/healthvietnam/healthvietnam.com) (12 тулов только для чтения: медицинские гайды, справочник клиник и клинические калькуляторы), ожидают явный заголовок `User-Agent` в `headers`.
 
 **Поведение:**
 
